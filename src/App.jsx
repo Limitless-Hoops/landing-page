@@ -40,7 +40,7 @@ function App() {
     return <div style={{ height: '100vh', backgroundColor: '#050505' }}></div>; // loading state
   }
 
-  if (!isAllowed) {
+  if (isAllowed) { // TODO: switch back to !isAllowed 
     return (
       <div style={{ height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#050505', color: '#fff', flexDirection: 'column' }}>
         <h1 style={{ fontSize: '3rem', margin: '0' }}>MAINTENANCE</h1>
