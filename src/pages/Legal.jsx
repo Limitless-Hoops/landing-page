@@ -1,20 +1,28 @@
 import { useEffect } from 'react';
+import {
+  Button,
+  Card,
+  CardContent,
+  Divider,
+  EmptyState,
+  SectionHeader,
+} from '@lh/ui';
 import { useSiteContent } from '../context/SiteContentContext';
 
 export default function Legal() {
-  const { siteContent, legal } = useSiteContent();
+  const { legal } = useSiteContent();
 
-  useEffect(() => window.scrollTo(0, 0), []);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
-  // Dynamically group sections by category
   const categories = {};
   legal.forEach((s) => {
     const cat = s.category || 'terms';
     if (!categories[cat]) categories[cat] = [];
     categories[cat].push(s);
   });
-  
-  // Get unique category names in order they appear, but put 'terms' and 'privacy' first if they exist
+
   const catNames = Object.keys(categories).sort((a, b) => {
     if (a === 'terms') return -1;
     if (b === 'terms') return 1;
@@ -24,51 +32,52 @@ export default function Legal() {
   });
 
   return (
-    <div className="scroller">
-      <section className="content-section" style={{maxWidth: '800px'}}>
-        <div className="glass-card">
+    <section className="mx-auto max-w-3xl px-6 py-24">
+      <Card variant="glass">
+        <CardContent className="p-8 sm:p-12">
           {legal.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '3rem 0' }}>
-              <p style={styles.text}>No legal documents available.</p>
-            </div>
+            <EmptyState description="No legal documents available." />
           ) : (
-            <>
-              {catNames.map((catName, index) => {
-                const sections = categories[catName];
-                const displayTitle = catName === 'terms' ? 'LAW DOCUMENTS' : catName.toUpperCase();
-                
-                return (
-                  <div key={catName}>
-                    {index > 0 && <hr style={styles.divider} />}
-                    <h2 className="section-title" style={{marginTop: index === 0 ? '0' : '3rem'}}>
-                      {displayTitle.split(' ')[0]} {displayTitle.split(' ').slice(1).length > 0 && <span className="neon-text">{displayTitle.split(' ').slice(1).join(' ')}</span>}
-                    </h2>
+            catNames.map((catName, index) => {
+              const sections = categories[catName];
+              const displayTitle =
+                catName === 'terms' ? 'LAW DOCUMENTS' : catName.toUpperCase();
+
+              return (
+                <div key={catName}>
+                  {index > 0 && <Divider className="my-12" />}
+                  <SectionHeader
+                    as="h2"
+                    align="left"
+                    title={displayTitle}
+                    className="mb-8"
+                  />
+                  <div className="space-y-8">
                     {sections.map((section, idx) => (
-                      <div key={section.id} style={{ marginBottom: '2rem' }}>
-                        <h3 style={styles.heading}>{idx + 1}. {section.title}</h3>
+                      <div key={section.id} className="space-y-3">
+                        <h3 className="text-lg font-bold text-white">
+                          {idx + 1}. {section.title}
+                        </h3>
                         {section.description.split('\n\n').map((para, pIdx) => (
-                          <p key={pIdx} style={styles.text}>{para}</p>
+                          <p key={pIdx} className="leading-relaxed text-white/65">
+                            {para}
+                          </p>
                         ))}
                       </div>
                     ))}
                   </div>
-                );
-              })}
-            </>
+                </div>
+              );
+            })
           )}
-          
-          <div style={{marginTop: '4rem', textAlign: 'center'}}>
-            <a href="mailto:legal@limitlesshoops.dev" className="text-link">Contact our Legal Team</a>
+
+          <div className="mt-14 text-center">
+            <Button asChild variant="link" className="text-white hover:text-primary">
+              <a href="mailto:legal@limitlesshoops.dev">Contact our Legal Team</a>
+            </Button>
           </div>
-        </div>
-      </section>
-    </div>
+        </CardContent>
+      </Card>
+    </section>
   );
 }
-
-
-const styles = {
-  heading: { marginBottom: '1rem', color: '#fff', fontSize: '1.2rem' },
-  text: { marginBottom: '1.5rem', color: '#9ca3af', lineHeight: '1.8' },
-  divider: { border: 'none', borderTop: '1px solid rgba(255,255,255,0.08)', margin: '3rem 0' }
-};

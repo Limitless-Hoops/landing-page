@@ -1,5 +1,15 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import {
+  Button,
+  Card,
+  CardContent,
+  EmptyState,
+  SectionHeader,
+  SocialLinks,
+} from '@lh/ui';
+import { company } from '@lh/ui/brand';
+import { getYouTubeEmbedUrl } from '@lh/ui/utils';
 import { useSiteContent } from '../context/SiteContentContext';
 
 export default function Home() {
@@ -9,175 +19,138 @@ export default function Home() {
     window.scrollTo(0, 0);
   }, []);
 
-  const formatTitle = (titleText) => {
-    if (!titleText) return '';
-    const words = titleText.trim().split(' ');
-    if (words.length <= 1) return titleText;
-    const lastWord = words.pop();
-    return (
-      <>
-        {words.join(' ')} <span className="neon-text">{lastWord}</span>
-      </>
-    );
-  };
-
-  const getEmbedUrl = (url) => {
-    if (!url) return 'https://www.youtube.com/embed/dQw4w9WgXcQ?controls=0';
-    if (url.includes('youtube.com/embed/')) return url;
-    
-    let videoId = '';
-    try {
-      if (url.includes('youtu.be/')) {
-        videoId = url.split('youtu.be/')[1].split(/[?#]/)[0];
-      } else if (url.includes('youtube.com/watch')) {
-        const urlParams = new URLSearchParams(url.split('?')[1]);
-        videoId = urlParams.get('v');
-      } else if (url.includes('youtube.com/shorts/')) {
-        videoId = url.split('youtube.com/shorts/')[1].split(/[?#]/)[0];
-      }
-    } catch (e) {
-      console.error('Error parsing youtube url', e);
-    }
-    
-    // Validate video ID is alphanumeric + hyphens/underscores only (standard YouTube ID format)
-    if (videoId && /^[a-zA-Z0-9_-]{1,20}$/.test(videoId)) {
-      return `https://www.youtube.com/embed/${videoId}`;
-    }
-    return url;
-  };
+  const heroImage =
+    siteContent.hero_background_image ||
+    'https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=1920&q=80';
 
   return (
-    <div className="scroller">
+    <div>
       {/* Hero Section */}
-      <section className="hero wrapper" style={styles.heroWrapper}>
-        <div 
-          className="hero-background layer" 
+      <section className="relative flex min-h-[600px] h-[90vh] items-center justify-center px-6 text-center">
+        <div
+          className="absolute inset-0 -z-20 bg-cover bg-center bg-no-repeat"
           style={{
-            ...styles.heroBackground,
-            backgroundImage: `linear-gradient(to bottom, rgba(5,5,5,0.4), #141414), url('${siteContent.hero_background_image || 'https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=1920&q=80'}')`
+            backgroundImage: `linear-gradient(to bottom, rgba(5,5,5,0.4), #141414), url('${heroImage}')`,
           }}
-        ></div>
-        <div className="hero-overlay layer" style={styles.heroOverlay}></div>
-        <div className="hero-content layer" style={styles.heroContent}>
-          <h1 className="animate-enter hero-title" style={styles.heroTitle}>
-            {formatTitle(siteContent.hero_title || 'BE YOUR OWN HERO.')}
-          </h1>
-          <p className="subtitle animate-enter-delay" style={styles.subtitle}>
-            {siteContent.hero_subtitle}
-          </p>
-          <div className="hero-actions animate-enter-delay-2" style={styles.actions}>
-            <a href="https://app.limitlesshoops.dev" target="_blank" rel="noopener noreferrer" className="btn btn-outline hover-white-to-red btn-large">Get Started</a>
-            <a href="#video-intro" className="btn btn-outline hover-white-to-red btn-large">Watch Video <i className="fa-solid fa-play"></i></a>
+        />
+        <div
+          className="absolute inset-0 -z-10"
+          style={{
+            background: 'radial-gradient(circle at center, transparent 0%, #141414 100%)',
+          }}
+        />
+
+        <div className="z-10 max-w-4xl">
+          <SectionHeader
+            as="h1"
+            size="hero"
+            title={siteContent.hero_title || `${company.motto}.`}
+            subtitle={siteContent.hero_subtitle}
+            className="animate-in fade-in slide-in-from-bottom-4 duration-700"
+            subtitleClassName="text-lg sm:text-2xl text-white/70"
+          />
+
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+            <Button asChild variant="glow" size="lg">
+              <a
+                href="https://app.limitlesshoops.dev"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Get Started
+              </a>
+            </Button>
+            <Button asChild variant="glow" size="lg">
+              <a href="#video-intro">
+                <span>Watch Video</span>
+                <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </a>
+            </Button>
           </div>
-          
-          <div className="social-strip animate-enter-delay-3" style={styles.socialStrip}>
-            {siteContent.social_youtube && (
-              <a href={siteContent.social_youtube} target="_blank" rel="noopener noreferrer" className="hover-gray-to-white" style={styles.socialIcon}>
-                <i className="fa-brands fa-youtube"></i>
-              </a>
-            )}
-            {siteContent.social_facebook && (
-              <a href={siteContent.social_facebook} target="_blank" rel="noopener noreferrer" className="hover-gray-to-white" style={styles.socialIcon}>
-                <i className="fa-brands fa-facebook-f"></i>
-              </a>
-            )}
-            {siteContent.social_instagram && (
-              <a href={siteContent.social_instagram} target="_blank" rel="noopener noreferrer" className="hover-gray-to-white" style={styles.socialIcon}>
-                <i className="fa-brands fa-instagram"></i>
-              </a>
-            )}
-            {siteContent.social_twitter && (
-              <a href={siteContent.social_twitter} target="_blank" rel="noopener noreferrer" className="hover-gray-to-white" style={styles.socialIcon}>
-                <i className="fa-brands fa-x-twitter"></i>
-              </a>
-            )}
-            {siteContent.social_tiktok && (
-              <a href={siteContent.social_tiktok} target="_blank" rel="noopener noreferrer" className="hover-gray-to-white" style={styles.socialIcon}>
-                <i className="fa-brands fa-tiktok"></i>
-              </a>
-            )}
+
+          <div className="mt-12 flex justify-center">
+            <SocialLinks
+              size="lg"
+              links={{
+                youtube: siteContent.social_youtube,
+                facebook: siteContent.social_facebook,
+                instagram: siteContent.social_instagram,
+                twitter: siteContent.social_twitter,
+                tiktok: siteContent.social_tiktok,
+              }}
+            />
           </div>
         </div>
       </section>
 
       {/* Video Intro Section */}
-      <section id="video-intro" className="content-section full-width">
-        <div className="section-header text-center">
-          <h2 className="section-title">
-            {formatTitle(siteContent.video_section_title || 'THE LIMITLESS VISION')}
-          </h2>
-          <p className="section-subtitle">{siteContent.video_section_subtitle}</p>
-        </div>
-        <div className="video-container glass-card" style={styles.videoContainer}>
-          <iframe 
-            width="100%" 
-            height="100%" 
-            src={getEmbedUrl(siteContent.youtube_video_url)} 
-            title="Limitless Hoops Introduction" 
-            frameBorder="0" 
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+      <section id="video-intro" className="mx-auto max-w-7xl px-6 py-24">
+        <SectionHeader
+          title={siteContent.video_section_title || 'THE LIMITLESS VISION'}
+          subtitle={siteContent.video_section_subtitle}
+          className="mb-12"
+        />
+
+        <Card variant="glass" className="mx-auto max-w-5xl aspect-video overflow-hidden">
+          <iframe
+            width="100%"
+            height="100%"
+            src={getYouTubeEmbedUrl(siteContent.youtube_video_url)}
+            title="Limitless Hoops Introduction"
+            frameBorder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowFullScreen
-            loading="lazy">
-          </iframe>
-        </div>
+            loading="lazy"
+          />
+        </Card>
       </section>
 
       {/* Testimonials Snippet */}
-      <section className="content-section dark-bg">
-        <h2 className="section-title text-center">
-          {formatTitle(siteContent.reviews_title || 'PROVEN RESULTS')}
-        </h2>
-        {featuredReviews.length === 0 ? (
-          <div style={{ textAlign: 'center', marginTop: '3rem', color: 'var(--text-muted)' }}>
-            <p>No featured reviews.</p>
+      <section className="border-y border-white/10 bg-surface-darker px-6 py-24">
+        <div className="mx-auto max-w-7xl">
+          <SectionHeader
+            title={siteContent.reviews_title || 'PROVEN RESULTS'}
+            className="mb-12"
+          />
+
+          {featuredReviews.length === 0 ? (
+            <EmptyState description="No featured reviews." />
+          ) : (
+            <div className="grid gap-8 md:grid-cols-2">
+              {featuredReviews.slice(0, 2).map((review) => (
+                <Card key={review.id} variant="interactive">
+                  <CardContent className="p-8 flex flex-col justify-between h-full">
+                    <div>
+                      <svg
+                        className="mb-4 h-8 w-8 text-primary/40"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        aria-hidden="true"
+                      >
+                        <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
+                      </svg>
+                      <p className="mb-6 text-lg italic leading-relaxed text-white/90">
+                        &ldquo;{review.text}&rdquo;
+                      </p>
+                    </div>
+                    <div className="font-extrabold text-primary">
+                      - {review.author}, {review.role}
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          )}
+
+          <div className="mt-12 text-center">
+            <Button asChild variant="glow" size="lg">
+              <Link to="/reviews">See More Reviews</Link>
+            </Button>
           </div>
-        ) : (
-          <div className="grid-layout two-cols" style={{marginTop: '3rem'}}>
-            {featuredReviews.slice(0, 2).map((review) => (
-              <div key={review.id} className="glass-card">
-                <i className="fa-solid fa-quote-left" style={styles.quoteIcon}></i>
-                <p style={{fontSize: '1.1rem', fontStyle: 'italic', marginBottom: '1.5rem'}}>
-                  "{review.text}"
-                </p>
-                <div style={{fontWeight: 800, color: 'var(--neon-accent)'}}>
-                  - {review.author}, {review.role}
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-        <div style={{ textAlign: 'center', marginTop: '3rem' }}>
-          <Link to="/reviews" className="btn btn-outline hover-white-to-red btn-large">See More Reviews</Link>
         </div>
       </section>
     </div>
   );
 }
-
-
-const styles = {
-  heroWrapper: {
-    position: 'relative', height: '90vh', minHeight: '600px', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '0 2rem'
-  },
-  heroBackground: {
-    position: 'absolute', top: 0, left: 0, width: '100%', height: '100%',
-    backgroundPosition: 'center center',
-    backgroundRepeat: 'no-repeat',
-    backgroundSize: 'cover',
-    zIndex: -2,
-  },
-  heroOverlay: {
-    position: 'absolute', top: 0, left: 0, width: '100%', height: '100%',
-    background: 'radial-gradient(circle at center, transparent 0%, #141414 100%)', zIndex: -1
-  },
-  heroContent: { maxWidth: '800px', zIndex: 1 },
-  heroTitle: { fontSize: 'clamp(3rem, 8vw, 6rem)', marginBottom: '1rem', textShadow: '0 10px 30px rgba(0,0,0,0.8)' },
-  subtitle: { fontSize: 'clamp(1.1rem, 2vw, 1.5rem)', color: '#9ca3af', marginBottom: '2.5rem', fontWeight: 400 },
-  actions: { display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' },
-  socialStrip: { display: 'flex', gap: '1.5rem', justifyContent: 'center', marginTop: '3rem' },
-  socialIcon: { fontSize: '1.5rem', color: '#fff', transition: 'all 0.2s' },
-  videoContainer: {
-    maxWidth: '1000px', margin: '0 auto', aspectRatio: '16/9', overflow: 'hidden', padding: 0
-  },
-  quoteIcon: { fontSize: '2rem', color: 'rgba(153, 0, 0, 0.4)', marginBottom: '1rem' }
-};

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrandLogo, LoadingScreen, PageShell, SectionHeader } from '@lh/ui';
 import Layout from './components/Layout';
 import Home from './pages/Home';
 import About from './pages/About';
@@ -27,9 +28,8 @@ function App() {
           return;
         }
         setIsAllowed(true);
-      } catch (err) {
-        // Fail open if backend is unreachable, or fail closed.
-        // Let's fail closed if we can't verify the landing page.
+      } catch {
+        // Fail closed if backend is unreachable.
         setIsAllowed(false);
       }
     }
@@ -37,15 +37,19 @@ function App() {
   }, []);
 
   if (isAllowed === null) {
-    return <div style={{ height: '100vh', backgroundColor: '#050505' }}></div>; // loading state
+    return <LoadingScreen />;
   }
 
-  if (isAllowed) { // TODO: switch back to !isAllowed 
+  if (isAllowed) { // TODO: switch back to !isAllowed
     return (
-      <div style={{ height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#050505', color: '#fff', flexDirection: 'column' }}>
-        <h1 style={{ fontSize: '3rem', margin: '0' }}>MAINTENANCE</h1>
-        <p style={{ color: '#9CA3AF', marginTop: '1rem', fontSize: '1.2rem' }}>We are currently performing scheduled maintenance. Please check back soon.</p>
-      </div>
+      <PageShell maxWidth="lg">
+        <BrandLogo size="lg" className="mb-8" />
+        <SectionHeader
+          as="h1"
+          title="SCHEDULED MAINTENANCE"
+          subtitle="We are currently performing scheduled maintenance. Please check back soon."
+        />
+      </PageShell>
     );
   }
 

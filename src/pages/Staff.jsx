@@ -1,15 +1,20 @@
 import { useState, useEffect } from 'react';
-import StaffCard from '../components/StaffCard';
+import {
+  EmptyState,
+  Input,
+  Pagination,
+  ProfileCard,
+  SectionHeader,
+} from '@lh/ui';
 import { useSiteContent } from '../context/SiteContentContext';
-import Pagination from '../components/Pagination';
+
+const ITEMS_PER_PAGE = 10;
 
 export default function Staff() {
   const { staff } = useSiteContent();
   const [searchQuery, setSearchQuery] = useState('');
   const [filteredStaff, setFilteredStaff] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
-
-  const ITEMS_PER_PAGE = 10;
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -24,9 +29,9 @@ export default function Staff() {
     }
 
     const filtered = staff.filter(
-      member => 
-        member.name.toLowerCase().includes(query) || 
-        member.role.toLowerCase().includes(query)
+      (member) =>
+        member.name.toLowerCase().includes(query) ||
+        member.role.toLowerCase().includes(query),
     );
     setFilteredStaff(filtered);
     setCurrentPage(1);
@@ -42,70 +47,67 @@ export default function Staff() {
   const paginatedStaff = filteredStaff.slice(startIndex, startIndex + ITEMS_PER_PAGE);
 
   return (
-    <div className="content-section" style={{ minHeight: '80vh', paddingBottom: '4rem' }}>
-      <div className="section-header text-center" style={{ marginBottom: '3rem' }}>
-        <h1 className="section-title">OUR <span className="neon-text">TEAM</span></h1>
-        <p className="section-subtitle">Meet the world-class professionals who push boundaries and drive results.</p>
-      </div>
+    <section className="mx-auto min-h-[80vh] max-w-7xl px-6 py-24">
+      <SectionHeader
+        as="h1"
+        title="OUR TEAM"
+        subtitle="Meet the world-class professionals who push boundaries and drive results."
+        className="mb-12"
+      />
 
-      {/* Search Input */}
-      <div style={styles.searchContainer}>
-        <i className="fa-solid fa-magnifying-glass" style={styles.searchIcon}></i>
-        <input 
-          type="text" 
-          placeholder="Search by name or title..." 
+      <div className="mx-auto mb-12 max-w-md">
+        <Input
+          type="text"
+          placeholder="Search by name or title..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          style={styles.searchInput}
+          leadingIcon={
+            <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <path strokeLinecap="round" d="M21 21l-4.35-4.35" />
+            </svg>
+          }
         />
       </div>
 
-      {/* Staff Grid */}
       {filteredStaff.length === 0 ? (
-        <div style={{ textAlign: 'center', padding: '3rem', color: 'var(--text-muted)' }}>
-          <i className="fa-solid fa-user-minus" style={{ fontSize: '3rem', marginBottom: '1rem', color: 'var(--neon-accent)' }}></i>
-          <p>No team members found matching your search.</p>
-        </div>
+        <EmptyState
+          description="No team members found matching your search."
+          icon={
+            <svg className="h-10 w-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <line x1="22" y1="11" x2="16" y2="11" />
+            </svg>
+          }
+        />
       ) : (
         <>
-          <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={handlePageChange} />
+          <Pagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            onPageChange={handlePageChange}
+          />
 
-          <div className="grid-layout three-cols">
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {paginatedStaff.map((member) => (
-              <StaffCard key={member.id} member={member} />
+              <ProfileCard
+                key={member.id}
+                name={member.name}
+                role={member.role}
+                bio={member.shortDesc}
+                avatarSrc={member.avatar}
+              />
             ))}
           </div>
 
-          <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={handlePageChange} />
+          <Pagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            onPageChange={handlePageChange}
+          />
         </>
       )}
-    </div>
+    </section>
   );
 }
-
-const styles = {
-  searchContainer: {
-    display: 'flex',
-    alignItems: 'center',
-    maxWidth: '500px',
-    margin: '0 auto 3rem',
-    background: 'rgba(255, 255, 255, 0.02)',
-    border: '1px solid rgba(255, 255, 255, 0.08)',
-    borderRadius: '8px',
-    padding: '0.75rem 1.25rem',
-    gap: '0.75rem',
-  },
-  searchIcon: {
-    color: '#9ca3af',
-    fontSize: '1.1rem',
-  },
-  searchInput: {
-    flex: 1,
-    background: 'none',
-    border: 'none',
-    color: '#fff',
-    fontSize: '1rem',
-    fontFamily: 'inherit',
-    outline: 'none',
-  }
-};
