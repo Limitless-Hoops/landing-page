@@ -1,0 +1,374 @@
+/* ==========================================================================
+   Limitless Hoops - React MPA Global Styles (Brand Aligned)
+   ========================================================================== */
+
+   :root {
+    /* Limitless Hoops Brand Colors (from lh_ui package) */
+    --bg-dark: #141414; /* surfaceDark */
+    --bg-darker: #050505; /* surfaceDarker */
+    --neon-accent: #990000; /* secondaryCrimsonRed */
+    --neon-glow: rgba(153, 0, 0, 0.4);
+    --text-main: #f3f4f6; /* gray100 */
+    --text-muted: #9ca3af; /* gray400 */
+    
+    /* Glassmorphism */
+    --glass-bg: rgba(255, 255, 255, 0.02);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-blur: blur(12px);
+  
+    /* Spacing & Layout */
+    --nav-height: 80px;
+    --section-spacing: 6rem;
+    
+    /* Transitions */
+    --transition-fast: 0.2s ease;
+    --transition-smooth: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--nav-height);
+  }
+  
+  body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* Custom scroll wheel matching admin panel style */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg-darker);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 4px;
+    border: 2px solid var(--bg-darker);
+    transition: background-color var(--transition-fast);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--neon-accent);
+  }
+
+  
+  a {
+    text-decoration: none;
+    color: inherit;
+    transition: color var(--transition-fast);
+  }
+  
+  .text-link {
+    color: #ffffff;
+    font-weight: 600;
+    text-decoration: underline;
+    transition: color var(--transition-fast);
+  }
+  .text-link:hover {
+    color: var(--neon-accent);
+    text-shadow: 0 0 8px var(--neon-glow);
+  }
+  
+  h1, h2, h3, h4 {
+    font-weight: 800;
+    line-height: 1.2;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  
+  .neon-text {
+    color: var(--neon-accent);
+    text-shadow: 0 0 15px var(--neon-glow);
+  }
+  
+  .text-center { text-align: center; }
+  
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 4px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all var(--transition-smooth);
+    border: none;
+    font-size: 0.9rem;
+  }
+  
+  .btn-primary,
+  .btn-outline {
+    background-color: transparent;
+    color: var(--text-main);
+    border: 2px solid var(--glass-border);
+  }
+  
+  .btn-primary:hover,
+  .btn-outline:hover {
+    border-color: var(--neon-accent);
+    color: var(--neon-accent);
+    background-color: transparent;
+    box-shadow: 0 0 15px var(--neon-glow);
+    transform: translateY(-2px);
+  }
+  
+  .btn-large {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+  }
+  
+  .btn-block {
+    width: 100%;
+  }
+  
+  /* Utilities */
+  .content-section {
+    padding: var(--section-spacing) 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .content-section.full-width {
+    max-width: 100%;
+  }
+  
+  .dark-bg {
+    background-color: var(--bg-darker);
+    border-top: 1px solid var(--glass-border);
+    border-bottom: 1px solid var(--glass-border);
+  }
+  
+  .section-title {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    margin-bottom: 1rem;
+  }
+  
+  .section-subtitle {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    margin-bottom: 3rem;
+  }
+  
+  /* Glass Cards */
+  .glass-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 2.5rem;
+    backdrop-filter: var(--glass-blur);
+    transition: transform var(--transition-smooth), border-color var(--transition-fast);
+  }
+  
+  .glass-card:hover {
+    border-color: rgba(153, 0, 0, 0.4);
+    transform: translateY(-5px);
+  }
+  
+  /* Grids & Layouts */
+  .grid-layout {
+    display: grid;
+    gap: 2rem;
+  }
+  .grid-layout.three-cols { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .grid-layout.two-cols { grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); }
+  
+  .split-layout {
+    display: flex;
+    gap: 4rem;
+    align-items: stretch;
+    padding: 0;
+    overflow: hidden;
+  }
+  .split-layout.reverse { flex-direction: row-reverse; }
+  
+  .split-content {
+    flex: 1;
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .split-content p {
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+    color: var(--text-muted);
+  }
+  .split-image {
+    flex: 1;
+    min-height: 400px;
+    background-size: cover;
+    background-position: center;
+    border-left: 2px solid var(--neon-accent);
+  }
+  .split-layout.reverse .split-image {
+    border-left: none;
+    border-right: 2px solid var(--neon-accent);
+  }
+  
+  /* Animations */
+  @keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  .animate-enter { animation: fade-in-up 0.8s ease forwards; }
+  .animate-enter-delay { animation: fade-in-up 0.8s ease 0.2s forwards; opacity: 0; }
+  .animate-enter-delay-2 { animation: fade-in-up 0.8s ease 0.4s forwards; opacity: 0; }
+  .animate-enter-delay-3 { animation: fade-in-up 0.8s ease 0.6s forwards; opacity: 0; }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .split-layout, .split-layout.reverse { flex-direction: column; }
+    .split-image { min-height: 300px; width: 100%; border: none !important; border-bottom: 2px solid var(--neon-accent) !important; }
+  }
+
+  /* ==========================================================================
+     Clickable Hover Colors & Logo Effects
+     ========================================================================== */
+  
+  a, button, .hover-link {
+    transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), filter var(--transition-fast), transform var(--transition-fast);
+  }
+
+  /* 1. Gray text clickable links hover to pure white (Updated to white by default, hover red) */
+  .hover-gray-to-white {
+    color: #ffffff !important;
+  }
+  .hover-gray-to-white:hover {
+    color: var(--neon-accent) !important;
+  }
+
+  /* 2. White text clickable links hover to red */
+  .hover-white-to-red {
+    color: #ffffff !important;
+  }
+  .hover-white-to-red:hover {
+    color: var(--neon-accent) !important;
+  }
+
+  /* 3. Red text clickable links hover to white (Updated to white by default, hover red) */
+  .hover-red-to-white {
+    color: #ffffff !important;
+  }
+  .hover-red-to-white:hover {
+    color: var(--neon-accent) !important;
+  }
+
+  /* Hamburger Menu styles & hover color matching */
+  .hamburger {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+    z-index: 1001;
+    padding: 0;
+  }
+
+  .hamburger-bar {
+    width: 25px;
+    height: 3px;
+    background-color: #fff;
+    transition: 0.3s;
+  }
+
+  .hamburger:hover .hamburger-bar {
+    background-color: var(--neon-accent) !important;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .nav-actions {
+    display: flex;
+  }
+
+  @media (max-width: 1024px) {
+    .nav-links {
+      display: none !important;
+    }
+    .nav-actions {
+      display: none !important;
+    }
+    .hamburger {
+      display: flex !important;
+    }
+  }
+
+  /* Red hover effect for logos (text & SVG filter) */
+  .logo-hover-container {
+    transition: transform var(--transition-fast), color var(--transition-fast);
+    cursor: pointer;
+  }
+  
+  .logo-hover-container:hover .logo-text-hover {
+    color: var(--neon-accent) !important;
+  }
+
+  .logo-hover-container:hover img {
+    /* Filters to transform black/white SVG to Crimson Red (#990000) */
+    filter: invert(12%) sepia(85%) saturate(7189%) hue-rotate(357deg) brightness(93%) contrast(118%) !important;
+  }
+
+  /* Pagination Controls */
+  .pagination-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 3rem auto;
+    padding: 0.5rem;
+    width: 100%;
+  }
+
+  .pagination-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 4px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--text-main);
+    font-weight: 700;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+  }
+
+  .pagination-btn:hover:not(:disabled) {
+    border-color: var(--neon-accent);
+    color: var(--neon-accent);
+    box-shadow: 0 0 10px var(--neon-glow);
+  }
+
+  .pagination-btn.active {
+    background-color: var(--neon-accent);
+    color: #fff;
+    border-color: var(--neon-accent);
+    box-shadow: 0 0 12px var(--neon-glow);
+  }
+
+  .pagination-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
