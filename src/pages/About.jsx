@@ -6,6 +6,7 @@ import {
   CardContent,
   EmptyState,
   ProfileCard,
+  Reveal,
   SectionHeader,
 } from '@lh/ui';
 import { useSiteContent } from '../context/SiteContentContext';
@@ -25,59 +26,66 @@ export default function About() {
 
   return (
     <div>
-      <section className="mx-auto max-w-7xl px-6 py-24">
-        <div className="grid overflow-hidden rounded-2xl border border-white/10 lg:grid-cols-2">
-          <Card variant="glass" className="rounded-none border-0">
-            <CardContent className="flex h-full flex-col justify-center p-8 sm:p-12">
-              <SectionHeader
-                as="h1"
-                align="left"
-                title="ABOUT US"
-                className="mb-6"
-              />
-              <div className="space-y-5 text-base sm:text-lg leading-relaxed text-white/70">
-                {paragraphs.map((p, idx) => (
-                  <p key={idx}>{p}</p>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
+      <section className="mx-auto max-w-6xl px-6 py-14 sm:py-16">
+        <Reveal>
+          <div className="grid overflow-hidden rounded-xl border border-white/[0.08] lg:grid-cols-2">
+            <Card variant="glass" className="rounded-none border-0">
+              <CardContent className="flex h-full flex-col justify-center p-6 sm:p-8">
+                <SectionHeader
+                  as="h1"
+                  align="left"
+                  title="ABOUT US"
+                  motion="none"
+                  className="mb-4"
+                />
+                <div className="space-y-4 text-sm sm:text-base leading-relaxed text-zinc-300">
+                  {paragraphs.map((p, idx) => (
+                    <p key={idx}>{p}</p>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
 
-          <div
-            className="min-h-[320px] lg:min-h-[420px] bg-cover bg-center border-t-2 lg:border-t-0 lg:border-l-2 border-primary"
-            style={{ backgroundImage: `url('${aboutImage}')` }}
-          />
-        </div>
+            <div
+              className="min-h-[260px] lg:min-h-[340px] bg-cover bg-center border-t lg:border-t-0 lg:border-l border-primary/60"
+              style={{ backgroundImage: `url('${aboutImage}')` }}
+            />
+          </div>
+        </Reveal>
       </section>
 
-      <section className="border-y border-white/10 bg-surface-darker px-6 py-24">
-        <div className="mx-auto max-w-7xl">
-          <SectionHeader
-            title="OUR STAFF"
-            subtitle="Meet the experts pushing you to your limits."
-            className="mb-12"
-          />
+      <section className="border-y border-white/[0.07] bg-surface-darker px-6 py-14 sm:py-16">
+        <div className="mx-auto max-w-6xl">
+          <Reveal>
+            <SectionHeader
+              title="OUR STAFF"
+              subtitle="Meet the experts pushing you to your limits."
+              motion="none"
+              className="mb-8"
+            />
+          </Reveal>
 
           {featuredStaff.length === 0 ? (
             <EmptyState description="No featured staff." />
           ) : (
             <>
-              <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 mb-12">
-                {featuredStaff.map((member) => (
-                  <ProfileCard
-                    key={member.id}
-                    name={member.name}
-                    role={member.role}
-                    bio={member.shortDesc}
-                    avatarSrc={member.avatar}
-                  />
+              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 mb-8">
+                {featuredStaff.map((member, idx) => (
+                  <Reveal key={member.id} delay={idx * 70}>
+                    <ProfileCard
+                      name={member.name}
+                      role={member.role}
+                      bio={member.shortDesc}
+                      avatarSrc={member.avatar}
+                    />
+                  </Reveal>
                 ))}
               </div>
-              <div className="text-center">
+              <Reveal delay={140} className="text-center">
                 <Button asChild variant="glow" size="lg">
-                  <Link to="/staff">See All Staff</Link>
+                  <Link to="/staff">See all staff</Link>
                 </Button>
-              </div>
+              </Reveal>
             </>
           )}
         </div>

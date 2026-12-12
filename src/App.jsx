@@ -43,7 +43,7 @@ function App() {
   if (isAllowed) { // TODO: switch back to !isAllowed
     return (
       <PageShell maxWidth="lg">
-        <BrandLogo size="lg" className="mb-8" />
+        <BrandLogo size="md" className="mb-6" />
         <SectionHeader
           as="h1"
           title="SCHEDULED MAINTENANCE"

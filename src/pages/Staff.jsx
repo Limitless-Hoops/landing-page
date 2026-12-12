@@ -4,6 +4,7 @@ import {
   Input,
   Pagination,
   ProfileCard,
+  Reveal,
   SectionHeader,
 } from '@lh/ui';
 import { useSiteContent } from '../context/SiteContentContext';
@@ -47,34 +48,37 @@ export default function Staff() {
   const paginatedStaff = filteredStaff.slice(startIndex, startIndex + ITEMS_PER_PAGE);
 
   return (
-    <section className="mx-auto min-h-[80vh] max-w-7xl px-6 py-24">
-      <SectionHeader
-        as="h1"
-        title="OUR TEAM"
-        subtitle="Meet the world-class professionals who push boundaries and drive results."
-        className="mb-12"
-      />
+    <section className="mx-auto min-h-[75vh] max-w-6xl px-6 py-14 sm:py-16">
+      <Reveal>
+        <SectionHeader
+          as="h1"
+          title="OUR TEAM"
+          subtitle="Meet the world-class professionals who push boundaries and drive results."
+          motion="none"
+          className="mb-8"
+        />
+      </Reveal>
 
-      <div className="mx-auto mb-12 max-w-md">
+      <Reveal delay={60} className="mx-auto mb-8 max-w-sm">
         <Input
           type="text"
           placeholder="Search by name or title..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           leadingIcon={
-            <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
               <circle cx="11" cy="11" r="8" />
               <path strokeLinecap="round" d="M21 21l-4.35-4.35" />
             </svg>
           }
         />
-      </div>
+      </Reveal>
 
       {filteredStaff.length === 0 ? (
         <EmptyState
           description="No team members found matching your search."
           icon={
-            <svg className="h-10 w-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            <svg className="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2" />
               <circle cx="9" cy="7" r="4" />
               <line x1="22" y1="11" x2="16" y2="11" />
@@ -89,15 +93,16 @@ export default function Staff() {
             onPageChange={handlePageChange}
           />
 
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {paginatedStaff.map((member) => (
-              <ProfileCard
-                key={member.id}
-                name={member.name}
-                role={member.role}
-                bio={member.shortDesc}
-                avatarSrc={member.avatar}
-              />
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {paginatedStaff.map((member, idx) => (
+              <Reveal key={member.id} delay={idx * 50}>
+                <ProfileCard
+                  name={member.name}
+                  role={member.role}
+                  bio={member.shortDesc}
+                  avatarSrc={member.avatar}
+                />
+              </Reveal>
             ))}
           </div>
 

@@ -6,6 +6,7 @@ import {
   CardContent,
   EmptyState,
   Pagination,
+  Reveal,
   SectionHeader,
   SelectField,
   StarRating,
@@ -83,69 +84,76 @@ export default function Reviews() {
   const paginatedReviews = filteredReviews.slice(startIndex, startIndex + ITEMS_PER_PAGE);
 
   return (
-    <section className="mx-auto min-h-[80vh] max-w-7xl px-6 py-24">
-      <SectionHeader
-        as="h1"
-        title={siteContent.reviews_title || 'ATHLETE TESTIMONIALS'}
-        subtitle={
-          siteContent.reviews_subtitle ||
-          'Real feedback from players, parents, and coaches who elevated their game.'
-        }
-        className="mb-12"
-      />
+    <section className="mx-auto min-h-[75vh] max-w-6xl px-6 py-14 sm:py-16">
+      <Reveal>
+        <SectionHeader
+          as="h1"
+          title={siteContent.reviews_title || 'ATHLETE TESTIMONIALS'}
+          subtitle={
+            siteContent.reviews_subtitle ||
+            'Real feedback from players, parents, and coaches who elevated their game.'
+          }
+          motion="none"
+          className="mb-8"
+        />
+      </Reveal>
 
       {reviews.length === 0 ? (
         <EmptyState description="No reviews available." />
       ) : (
         <>
-          <Alert variant="info" className="mb-8">
-            <strong>Want to leave a review?</strong> You must be signed in to your Limitless Hoops
-            account. Since this is our public landing page, submitting reviews directly here is
-            disabled. If you have questions, feedback, or concerns, please sign into our forums
-            site to leave a review{' '}
-            <a
-              href="https://forums.limitlesshoops.dev/contact"
-              className="font-bold text-white underline hover:text-primary transition-colors"
-            >
-              here
-            </a>
-            .
-          </Alert>
+          <Reveal delay={40}>
+            <Alert variant="info" className="mb-6">
+              <strong>Want to leave a review?</strong> You must be signed in to your Limitless Hoops
+              account. Since this is our public landing page, submitting reviews directly here is
+              disabled. If you have questions, feedback, or concerns, please sign into our forums
+              site to leave a review{' '}
+              <a
+                href="https://forums.limitlesshoops.dev/contact"
+                className="font-semibold text-white underline hover:text-primary transition-colors"
+              >
+                here
+              </a>
+              .
+            </Alert>
+          </Reveal>
 
-          <Card variant="glass" className="mb-10">
-            <CardContent className="p-6 flex flex-wrap gap-6">
-              <SelectField
-                inline
-                label="Role:"
-                value={filterCategory}
-                onChange={(e) => setFilterCategory(e.target.value)}
-                options={ROLE_OPTIONS}
-                containerClassName="flex-1 min-w-[200px]"
-              />
-              <SelectField
-                inline
-                label="Rating:"
-                value={filterRating}
-                onChange={(e) => setFilterRating(e.target.value)}
-                options={RATING_OPTIONS}
-                containerClassName="flex-1 min-w-[200px]"
-              />
-              <SelectField
-                inline
-                label="Sort By:"
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value)}
-                options={SORT_OPTIONS}
-                containerClassName="flex-1 min-w-[220px]"
-              />
-            </CardContent>
-          </Card>
+          <Reveal delay={80}>
+            <Card variant="glass" className="mb-8">
+              <CardContent className="p-4 flex flex-wrap gap-4">
+                <SelectField
+                  inline
+                  label="Role:"
+                  value={filterCategory}
+                  onChange={(e) => setFilterCategory(e.target.value)}
+                  options={ROLE_OPTIONS}
+                  containerClassName="flex-1 min-w-[180px]"
+                />
+                <SelectField
+                  inline
+                  label="Rating:"
+                  value={filterRating}
+                  onChange={(e) => setFilterRating(e.target.value)}
+                  options={RATING_OPTIONS}
+                  containerClassName="flex-1 min-w-[180px]"
+                />
+                <SelectField
+                  inline
+                  label="Sort By:"
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value)}
+                  options={SORT_OPTIONS}
+                  containerClassName="flex-1 min-w-[200px]"
+                />
+              </CardContent>
+            </Card>
+          </Reveal>
 
           {filteredReviews.length === 0 ? (
             <EmptyState
               description="No reviews match your selected filters."
               icon={
-                <svg className="h-10 w-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <svg className="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                   <circle cx="11" cy="11" r="8" />
                   <path strokeLinecap="round" d="M21 21l-4.35-4.35" />
                 </svg>
@@ -159,31 +167,33 @@ export default function Reviews() {
                 onPageChange={handlePageChange}
               />
 
-              <div className="grid gap-8 md:grid-cols-2">
-                {paginatedReviews.map((review) => (
-                  <Card key={review.id} variant="interactive" className="flex flex-col min-h-[220px]">
-                    <CardContent className="flex flex-1 flex-col justify-between p-8">
-                      <div>
-                        <div className="mb-5 flex items-start justify-between gap-4">
-                          <div>
-                            <h3 className="mb-1.5 text-lg font-bold text-white">
-                              {review.author}
-                            </h3>
-                            <Badge variant="primary" size="sm">
-                              {review.role} &bull; {review.category}
-                            </Badge>
+              <div className="grid gap-5 md:grid-cols-2">
+                {paginatedReviews.map((review, idx) => (
+                  <Reveal key={review.id} delay={idx * 50}>
+                    <Card variant="interactive" className="flex flex-col h-full">
+                      <CardContent className="flex flex-1 flex-col justify-between p-5 sm:p-6">
+                        <div>
+                          <div className="mb-3.5 flex items-start justify-between gap-3">
+                            <div>
+                              <h3 className="mb-1 text-base font-semibold text-zinc-50">
+                                {review.author}
+                              </h3>
+                              <Badge variant="primary" size="xs">
+                                {review.role} &bull; {review.category}
+                              </Badge>
+                            </div>
+                            <StarRating rating={review.rating} size="sm" />
                           </div>
-                          <StarRating rating={review.rating} />
+                          <p className="text-xs sm:text-sm italic leading-relaxed text-zinc-300">
+                            &ldquo;{review.text}&rdquo;
+                          </p>
                         </div>
-                        <p className="italic leading-relaxed text-white/80">
-                          &ldquo;{review.text}&rdquo;
-                        </p>
-                      </div>
-                      <div className="mt-6 text-right text-xs text-white/40">
-                        Posted on {new Date(review.date).toLocaleDateString()}
-                      </div>
-                    </CardContent>
-                  </Card>
+                        <div className="mt-4 text-right text-[11px] text-zinc-500">
+                          Posted on {new Date(review.date).toLocaleDateString()}
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </Reveal>
                 ))}
               </div>
 

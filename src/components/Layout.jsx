@@ -27,11 +27,11 @@ const renderRouterLink = ({ href, children, ...props }) => (
 function ExternalActions({ size = 'sm' }) {
   const textClass =
     size === 'lg'
-      ? 'text-2xl font-extrabold uppercase tracking-wider text-white hover:text-primary transition-colors'
-      : 'text-sm font-extrabold uppercase tracking-wider text-white hover:text-primary transition-colors';
+      ? 'text-base font-semibold text-zinc-200 hover:text-primary transition-colors'
+      : 'text-sm font-medium text-zinc-300 hover:text-white transition-colors';
 
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex items-center gap-2.5">
       <a
         href="https://app.limitlesshoops.dev"
         target="_blank"
@@ -40,7 +40,7 @@ function ExternalActions({ size = 'sm' }) {
       >
         User Site
       </a>
-      <span className="text-white/30 font-light" aria-hidden="true">
+      <span className="text-white/20 font-light" aria-hidden="true">
         |
       </span>
       <a
@@ -60,7 +60,7 @@ export default function Layout({ children }) {
   const { siteContent } = useSiteContent();
 
   return (
-    <div className="flex min-h-screen flex-col bg-background text-foreground pt-20">
+    <div className="flex min-h-screen flex-col bg-background text-foreground pt-14">
       <Navbar
         position="fixed"
         logoHref="/"
