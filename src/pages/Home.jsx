@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
+  BrandMotto,
   Button,
   Card,
   CardContent,
@@ -47,7 +48,15 @@ export default function Home() {
               as="h1"
               size="hero"
               motion="none"
-              title={siteContent.hero_title || `${company.motto}.`}
+              title={
+                !siteContent.hero_title ||
+                siteContent.hero_title.trim().replace(/\.$/, '').toUpperCase() ===
+                  company.motto.toUpperCase() ? (
+                  <BrandMotto as="span" size="hero" variant="glow" />
+                ) : (
+                  siteContent.hero_title
+                )
+              }
               subtitle={siteContent.hero_subtitle}
               subtitleClassName="text-sm sm:text-lg text-zinc-300"
             />

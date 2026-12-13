@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
-import { Card, CardContent, EmptyState, Reveal, SectionHeader } from '@lh/ui';
+import { BrandMotto, Card, CardContent, EmptyState, Reveal, SectionHeader } from '@lh/ui';
+import { company } from '@lh/ui/brand';
 import { useSiteContent } from '../context/SiteContentContext';
 
 export default function Services() {
@@ -16,8 +17,13 @@ export default function Services() {
           as="h1"
           title={siteContent.services_title || 'WHAT WE OFFER'}
           subtitle={
-            siteContent.services_subtitle ||
-            'From 1-on-1 grinds to full-scale battle leagues, we have the programs to elevate your game.'
+            !siteContent.services_subtitle ||
+            siteContent.services_subtitle.trim().replace(/\.$/, '').toUpperCase() ===
+              company.motto.toUpperCase() ? (
+              <BrandMotto as="span" size="sm" variant="subtle" font="sans" />
+            ) : (
+              siteContent.services_subtitle
+            )
           }
           motion="none"
           className="mb-10"

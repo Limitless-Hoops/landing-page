@@ -10,12 +10,9 @@ const NAV_LINKS = [
   { label: 'Legal', href: '/legal' },
 ];
 
-const FOOTER_LINKS = [
-  { label: 'About', href: '/about' },
-  { label: 'Staff', href: '/staff' },
-  { label: 'Reviews', href: '/reviews' },
-  { label: 'Services', href: '/services' },
-  { label: 'Legal & Privacy', href: '/legal' },
+const LEGAL_LINKS = [
+  { label: 'Terms of Service', href: 'https://app.limitlesshoops.dev/terms', external: true },
+  { label: 'Privacy Policy', href: 'https://app.limitlesshoops.dev/privacy', external: true },
 ];
 
 const renderRouterLink = ({ href, children, ...props }) => (
@@ -77,12 +74,9 @@ export default function Layout({ children }) {
       <main className="flex-1">{children}</main>
 
       <Footer
-        logoVariant="mark"
-        logoWordmark="LIMITLESS HOOPS"
         logoHoverAccent
-        showMotto={false}
         scrollToTopOnLogoClick
-        links={FOOTER_LINKS}
+        legalLinks={LEGAL_LINKS}
         socials={{
           youtube: siteContent.social_youtube,
           facebook: siteContent.social_facebook,
