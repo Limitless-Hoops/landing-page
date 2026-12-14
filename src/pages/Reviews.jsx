@@ -8,7 +8,7 @@ import {
   Pagination,
   Reveal,
   SectionHeader,
-  SelectField,
+  DropdownField,
   StarRating,
 } from '@lh/ui';
 import { useSiteContent } from '../context/SiteContentContext';
@@ -121,27 +121,33 @@ export default function Reviews() {
           <Reveal delay={80}>
             <Card variant="glass" className="mb-8">
               <CardContent className="p-4 flex flex-wrap gap-4">
-                <SelectField
+                <DropdownField
                   inline
+                  variant="glass"
+                  menuVariant="glass"
                   label="Role:"
                   value={filterCategory}
-                  onChange={(e) => setFilterCategory(e.target.value)}
+                  onValueChange={(val) => setFilterCategory(val)}
                   options={ROLE_OPTIONS}
                   containerClassName="flex-1 min-w-[180px]"
                 />
-                <SelectField
+                <DropdownField
                   inline
+                  variant="glass"
+                  menuVariant="glass"
                   label="Rating:"
                   value={filterRating}
-                  onChange={(e) => setFilterRating(e.target.value)}
+                  onValueChange={(val) => setFilterRating(val)}
                   options={RATING_OPTIONS}
                   containerClassName="flex-1 min-w-[180px]"
                 />
-                <SelectField
+                <DropdownField
                   inline
+                  variant="glass"
+                  menuVariant="glass"
                   label="Sort By:"
                   value={sortBy}
-                  onChange={(e) => setSortBy(e.target.value)}
+                  onValueChange={(val) => setSortBy(val)}
                   options={SORT_OPTIONS}
                   containerClassName="flex-1 min-w-[200px]"
                 />
